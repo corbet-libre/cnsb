@@ -1,0 +1,34 @@
+schema = 1
+project = "cnsb"
+
+[checks.verify]
+kind = "commands"
+fleet = true
+commands = [
+  ["ccid", "first-party"],
+  ["cargo", "clippy", "--locked", "--all-targets", "--", "-D", "warnings"],
+  ["cargo", "test", "--locked"],
+]
+cache_tools = [["rustc", "-vV"], ["cargo", "--version"]]
+
+# The release: the static musl TUI binary, attached to the draft.
+[checks.release-build]
+kind = "commands"
+cache = false
+commands = [["bash", ".ci/release-build.sh"]]
+
+[release]
+kind = "binary"
+version = "Cargo.toml"
+platforms = ["linux-x86_64"]
+build = ["release-build"]
+
+[render]
+render_schema = 3
+
+[jobs.verify]
+scheduler = "forgejo"
+runs_on = "linux"
+checks = ["verify"]
+workflow = "ci"
+command = ["ccid:run-declared-checks"]
