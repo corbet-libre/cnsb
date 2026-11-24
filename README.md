@@ -6,7 +6,7 @@
 
 The guided image-builder TUI for [nixnas](https://forge.corbet.ch/corbet-nix/nixnas): configure a
 host, build its personalised USB image locally on a trusted machine, and flash it. Rust, with
-`ratatui`; the binary is called `nixnas` (crate `nixnas-tui`).
+`ratatui`; the binary is called `nsb` (crate `nixnas-tui`).
 
 nixnas owns the NixOS modules, the image definition and the VM tests, and consumes this repo as a
 flake input. The history of `tui/` was extracted from that repository.

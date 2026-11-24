@@ -6,7 +6,7 @@ description = "nixnas — guided TUI to configure, build, and flash a nixnas USB
 license = "Apache-2.0"
 
 [[bin]]
-name = "nixnas"
+name = "nsb"
 path = "src/main.rs"
 
 [dependencies]

@@ -44,7 +44,7 @@
             # the workbench grow degrades to a non-fatal warning and the build's auth-hash
             # step fails with an actionable message on hosts lacking the tools.
             postInstall = ''
-              wrapProgram $out/bin/nixnas \
+              wrapProgram $out/bin/nsb \
                 --prefix PATH : ${
                   lib.makeBinPath [
                     pkgs.gptfdisk
@@ -58,7 +58,7 @@
             meta = {
               description = "nixnas: guided TUI to configure, build, and flash a nixnas USB stick.";
               license = lib.licenses.asl20;
-              mainProgram = "nixnas";
+              mainProgram = "nsb";
             };
           };
           default = tui;
@@ -72,7 +72,7 @@
             meta = {
               description = "nixnas-tui as a static musl binary.";
               license = lib.licenses.asl20;
-              mainProgram = "nixnas";
+              mainProgram = "nsb";
             };
           };
         }

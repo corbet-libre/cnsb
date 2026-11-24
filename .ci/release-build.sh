@@ -7,7 +7,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 : "${CCID_RELEASE_DIR:?run by ccid release build}"
 : "${CCID_RELEASE_VERSION:?run by ccid release build}"
 out=$(nix build --no-link --print-out-paths .#tui-musl -L)
-binary="$out/bin/nixnas"
+binary="$out/bin/nsb"
 test -x "$binary"
 if ldd "$binary" 2>&1 | grep -q 'not a dynamic executable\|statically linked'; then :; else
   echo "the release binary is not static" >&2; exit 1
